@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "FocusPet",
+  "version": "1.0",
+  "description": "AI-powered productivity companion for intentional YouTube usage",
+
+  "permissions": [
+    "storage",
+    "tabs",
+    "notifications",
+    "activeTab"
+  ],
+  
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "http://127.0.0.1:5000/*"
+  ],
+
+  "action": {
+    "default_popup": "popup.html"
+  },
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+   "web_accessible_resources": [{
+        "resources": ["setup.html"],
+        "matches": ["<all_urls>"]
+    }],
+
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"]
+    }
+  ]
+}

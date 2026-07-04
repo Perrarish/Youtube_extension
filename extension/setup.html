@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>FocusPet Setup</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #0f0f1a;
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: #1a1a2e;
+            padding: 40px;
+            border-radius: 20px;
+            width: 440px;
+            box-shadow: 0 0 40px rgba(167,139,250,0.2);
+            text-align: center;
+        }
+
+        .logo { font-size: 52px; margin-bottom: 10px; }
+
+        h1 { font-size: 24px; color: #a78bfa; margin-bottom: 8px; }
+
+        .subtitle {
+            color: #888; font-size: 13px;
+            margin-bottom: 25px; line-height: 1.6;
+        }
+
+        .steps {
+            background: #111;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 20px;
+            text-align: left;
+            font-size: 13px;
+            color: #ccc;
+            line-height: 2;
+        }
+
+        .steps a {
+            color: #a78bfa;
+            text-decoration: none;
+        }
+
+        .steps a:hover { text-decoration: underline; }
+
+        .open-btn {
+            width: 100%;
+            padding: 11px;
+            border-radius: 8px;
+            border: 1px solid #a78bfa;
+            background: transparent;
+            color: #a78bfa;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: all 0.2s;
+        }
+
+        .open-btn:hover {
+            background: #a78bfa;
+            color: white;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid #333;
+            background: #111;
+            color: white;
+            font-size: 13px;
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #a78bfa;
+        }
+
+        .hint {
+            font-size: 11px;
+            color: #555;
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .save-btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: none;
+            background: #a78bfa;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .save-btn:hover { opacity: 0.85; }
+
+        .success {
+            display: none;
+            background: #064e3b;
+            border: 1px solid #10b981;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            color: #10b981;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .error {
+            display: none;
+            background: #4c0519;
+            border: 1px solid #f43f5e;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            color: #f43f5e;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">🐾</div>
+        <h1>Welcome to FocusPet!</h1>
+        <p class="subtitle">
+            One-time setup — your API key stays only on your device.<br>
+            We never see it. Ever. 🔒
+        </p>
+
+        <div class="steps">
+            <strong>📌 Get your free Gemini API key:</strong><br>
+            1. Click the button below to open Google AI Studio<br>
+            2. Sign in with your Google account<br>
+            3. Click <strong>"Create API Key"</strong><br>
+            4. Copy it and paste it below
+        </div>
+
+        <button class="open-btn" id="open-studio-btn">
+            🔗 Open Google AI Studio
+        </button>
+
+        <input
+            type="password"
+            id="api-key-input"
+            placeholder="Paste your Gemini API key here (AIza...)"
+        />
+        <p class="hint">🔒 Saved locally on your device only. Never shared with anyone.</p>
+
+        <button class="save-btn" id="save-btn">
+            ✅ Verify & Save API Key
+        </button>
+
+        <div class="success" id="success-msg">
+            ✅ API key verified and saved!<br>
+            FocusPet is ready. You can close this tab. 🚀
+        </div>
+        <div class="error" id="error-msg"></div>
+    </div>
+
+    <script src="setup.js"></script>
+</body>
+</html>
